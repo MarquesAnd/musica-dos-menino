@@ -2,18 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Música dos Menino</title>
 <meta name="claude:search" content="Música dos Menino: app de celular para montar introduções de música no braço do violão e tocar na sanfona. Cada intro fica salva com seu tom; ao trocar o tom, notas e acordes são transpostos e aparecem no teclado da sanfona. Exporta e importa em arquivo ou imagem, tem som, ritmo batido com o dedo, versões e lixeira. Visual petróleo escuro com sanfona 3D turquesa que abre e fecha. Transpositor, caderno de solos, tablatura.">
 <meta name="theme-color" content="#0b272c">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dos Menino">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dos Menino">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b272c;--card:#143a40;--card2:#1d4b52;--ink:#f1f8f5;--mute:#a7c9c5;--line:#255058;--aqua:#6ce5d1;--on:#06211f;--hot:#ffb27a;--mola:cubic-bezier(.2,1.5,.4,1);--liso:cubic-bezier(.2,.8,.2,1);--hh:clamp(240px,46vh,430px)}
+:root{color-scheme:dark;--bg:#0b272c;--card:#143a40;--card2:#1d4b52;--ink:#f1f8f5;--mute:#a7c9c5;--line:#255058;--aqua:#6ce5d1;--on:#06211f;--hot:#ffb27a;--mola:cubic-bezier(.2,1.5,.4,1);--liso:cubic-bezier(.2,.8,.2,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--hh:calc(clamp(240px,46vh,430px) + var(--st))}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(130% 60% at 50% 12%,#23636a,#0b272c 70%) var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-button,input,select,textarea{font:inherit;color:inherit}
+html,body{height:100%}@media(display-mode:standalone){html,body{height:100vh}}
+body{margin:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:radial-gradient(130% 60% at 50% 12%,#23636a,#0b272c 70%) var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation;min-height:44px;border-radius:14px;padding:0 14px;font-weight:600;transition:transform .25s var(--mola),background-color .25s,color .25s,opacity .25s}
 button:active{transform:scale(.93)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -34,10 +38,10 @@ h1,h2{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.05;
 <style>
 #home{overflow-y:auto}
 .hero{height:var(--hh);flex:none;position:relative}
-.hero h1{position:absolute;left:18px;top:16px;font-size:clamp(25px,7.1vw,50px);white-space:nowrap;line-height:44px;pointer-events:none;text-shadow:0 2px 18px #0b272c;animation:sobe .8s var(--liso) both}
+.hero h1{position:absolute;left:18px;top:calc(16px + var(--st));font-size:clamp(25px,7.1vw,50px);white-space:nowrap;line-height:44px;pointer-events:none;text-shadow:0 2px 18px #0b272c;animation:sobe .8s var(--liso) both}
 #toca{position:absolute;inset:0;width:100%;height:100%;border-radius:0;touch-action:pan-y}#toca:active{transform:none}
-#conta{position:absolute;right:14px;top:14px;background:#0b272ccc}
-.home{max-width:760px;width:100%;margin:0 auto;padding:8px 16px 116px}
+#conta{position:absolute;right:14px;top:calc(14px + var(--st));background:#0b272ccc}
+.home{max-width:760px;width:100%;margin:0 auto;padding:8px 16px calc(116px + var(--sb))}
 #q{width:100%;height:50px;border:0;border-radius:16px;background:var(--card);padding:0 16px;margin-bottom:12px}#q::placeholder{color:var(--mute)}
 #list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 #list button{display:grid;grid-template-columns:60px minmax(0,1fr) 92px;gap:14px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:20px;font-weight:400;background:linear-gradient(115deg,#1b4a51,#123439)}
@@ -51,7 +55,7 @@ h1,h2{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.05;
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .io{margin-top:18px}.io #expAll[hidden]+#imp{grid-column:1/-1}
 #net{font-size:14px;color:var(--mute);margin:14px 0 0}
-.add{position:fixed;left:0;right:0;bottom:0;padding:26px 16px 16px;background:linear-gradient(#0b272c00,#0b272c 45%);pointer-events:none}
+.add{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(16px + var(--sb));background:linear-gradient(#0b272c00,#0b272c 45%);pointer-events:none}
 .add button{pointer-events:auto;display:block;width:100%;max-width:728px;margin:auto;min-height:56px;font-size:18px;font-weight:800;border-radius:18px;box-shadow:0 10px 30px #0007}
 </style>
 <main id="home" class="view">
@@ -65,6 +69,7 @@ h1,h2{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.05;
       <button id="demo" class="sec">Abrir um exemplo</button>
     </section>
     <div class="two io"><button class="sec" id="expAll">Exportar todas</button><button class="sec" id="imp">Importar</button><button class="sec" id="lix" style="grid-column:1/-1" hidden></button></div>
+    <button class="sec" id="inst2" style="width:100%;margin-top:10px" hidden>Colocar na tela inicial</button>
     <p id="net" role="status"></p>
   </div>
   <div class="add"><button id="new" class="pri">Nova intro</button></div>
@@ -72,7 +77,7 @@ h1,h2{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.05;
 
 <style>
 #song{max-width:1000px;margin:auto}
-.top{padding:6px 10px 12px;flex:none;background:linear-gradient(#0b272c80,#0b272cd9)}
+.top{padding:calc(6px + var(--st)) 10px 12px;flex:none;background:linear-gradient(#0b272c80,#0b272cd9)}
 .row{display:flex;align-items:center;gap:8px}
 .top h2{font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3px}
 .top .t{flex:1}.top small{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -113,7 +118,7 @@ h1,h2{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.05;
   <section id="notes" aria-label="Notas da intro"><div id="cur"></div><div id="seq"></div></section>
 
 <style>
-.dock{flex:none;background:#0e3036;padding-top:10px;box-shadow:0 -14px 30px #0005;position:relative;z-index:3}
+.dock{flex:none;background:#0e3036;padding:10px 0 var(--sb);box-shadow:0 -14px 30px #0005;position:relative;z-index:3}
 .bar{display:flex;gap:6px;padding:0 10px 7px;overflow-x:auto;scrollbar-width:none;align-items:center}
 .bar>*{flex:none}.bar .seg{flex:1 0 auto}.bar button{white-space:nowrap}
 #durs button{flex:1 0 44px;padding:0 6px}#go{min-width:96px;font-weight:800}
@@ -154,7 +159,7 @@ h1,h2{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.05;
 </main>
 
 <style>
-dialog{border:0;padding:12px 16px 22px;width:100%;max-width:560px;margin:auto auto 0;border-radius:28px 28px 0 0;background:#11343a;color:var(--ink);max-height:90%;overflow-y:auto}
+dialog{border:0;padding:12px 16px calc(22px + var(--sb));width:100%;max-width:560px;margin:auto auto 0;border-radius:28px 28px 0 0;background:#11343a;color:var(--ink);max-height:90%;overflow-y:auto}
 dialog::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 dialog::backdrop{background:#041214b3}
 dialog[open]{animation:gaveta .45s var(--liso)}@keyframes gaveta{from{transform:translateY(100%)}}dialog[open]::backdrop{animation:some .3s}
@@ -165,7 +170,7 @@ dialog p{font-size:14px;color:var(--mute);margin:0 0 14px}.sec{--x:0}dialog .sec
 .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.g button{min-height:52px;font-size:18px;padding:0 2px}.g small{display:block;font-size:13px;font-weight:400}
 .st2{display:grid;gap:8px}
 .lx{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.lx span{flex:1;overflow-wrap:anywhere}.lx small{display:block;color:var(--mute);font-size:14px}
-#toast{position:fixed;left:16px;right:16px;bottom:92px;max-width:480px;margin:auto;background:var(--ink);color:#0d2e33;border-radius:16px;padding:6px 8px 6px 16px;display:flex;align-items:center;min-height:52px;z-index:9;animation:sobe .4s var(--mola);box-shadow:0 10px 30px #0008}#toast span{flex:1}#toast button{text-decoration:underline}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + var(--sb));max-width:480px;margin:auto;background:var(--ink);color:#0d2e33;border-radius:16px;padding:6px 8px 6px 16px;display:flex;align-items:center;min-height:52px;z-index:9;animation:sobe .4s var(--mola);box-shadow:0 10px 30px #0008}#toast span{flex:1}#toast button{text-decoration:underline}
 #voo{position:fixed;z-index:8;left:0;top:0;transform-origin:0 0;pointer-events:none}
 </style>
 <dialog id="fSong" aria-labelledby="fh"><form id="form">
@@ -201,7 +206,7 @@ dialog p{font-size:14px;color:var(--mute);margin:0 0 14px}.sec{--x:0}dialog .sec
 /* Banco de dados próprio. Esta chave é pública de propósito: quem protege os dados é a regra de acesso (RLS) no banco.
    Nunca coloque aqui a chave secreta (secret ou service_role). */
 const BANCO={url:'https://buanqouzufjzkgzrfpho.supabase.co',chave:'sb_publishable_hdYxNhGX5sAhEYxnBbUQaw_OdEZG2tU'};
-let palco=null,solta=null;
+let palco=null,solta=null;const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
@@ -495,7 +500,8 @@ $('form').onsubmit=e=>{e.preventDefault();const t=$('fTitle').value.trim();if(!t
 let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')||null}catch{}})();
 const fname=x=>'Intro '+(String(x.title).replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,60)||'sem nome')+' em '+keyName(mod(x.key+x.shift),x.min).replace('#',' sustenido ').trim();
 async function baixar(filename,data,plain){
-  if(!window.claude){const u=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);return toast('Arquivo salvo')}
+  if(!window.claude){const png=/png$/.test(filename);try{const f=new File([data],filename,{type:png?'image/png':'text/plain'});if(iphone&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+    const u=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);return toast('Arquivo salvo')}
   try{if(!dl)throw{code:'unavailable'};await dl.save({filename,data});toast('Arquivo salvo')}
   catch(e){if(e?.code==='declined')return;if(e?.code==='rate_limited')return toast('Espere um pouco e tente de novo');
     if(!plain)return toast('Este aparelho não deixou salvar. Abra o app no navegador');
@@ -596,8 +602,8 @@ function cena(){
   const ns=[],nm=laca({color:0xffb27a}),nb=laca({color:0xf1f8f5});for(let i=0;i<6;i++){const g=new V.Group(),m=i%3?nm:nb;const s=add(g,new V.SphereGeometry(.17,18,12),m);s.scale.set(1.25,.85,.8);s.rotation.z=.4;add(g,new V.CylinderGeometry(.032,.032,.85,8),m,.18,.42);if(i%2){const b=add(g,rb(.34,.12,.07,.04,.02),m,.33,.76);b.rotation.z=-.5}g.userData={x:-3.6+i*1.45,f:i/6};mundo.add(g);ns.push(g)}
   const sm=(()=>{const k=document.createElement('canvas');k.width=k.height=128;const g=k.getContext('2d'),f=g.createRadialGradient(64,64,4,64,64,64);f.addColorStop(0,'#000a');f.addColorStop(1,'#0000');g.fillStyle=f;g.fillRect(0,0,128,128);return new V.CanvasTexture(k)})();
   const sombra=add(mundo,new V.PlaneGeometry(10,2.2),new V.MeshBasicMaterial({map:sm,transparent:true,depthWrite:false}),0,-3.05,-.6);
-  const e={u:.5,alvo:.5,na:0,gx:0,vg:0,festa:0,dir:1,troca:0,pa:{},t:0},gira=$('toca');let asp=1,ult=0,raf=0;
-  const tam=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);asp=cam.aspect=w/h;cam.updateProjectionMatrix();acorda()};
+  const e={u:.5,alvo:.5,na:0,gx:0,vg:0,festa:0,dir:1,troca:0,pa:{},t:0},gira=$('toca');let asp=1,ult=0,raf=0,alto=1,topoSeg=0;
+  const tam=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);asp=cam.aspect=w/h;alto=h;topoSeg=parseFloat(getComputedStyle($('conta')).top)-14||0;cam.updateProjectionMatrix();acorda()};
   function quadro(now){raf=0;if(document.hidden)return;const dt=Math.min(.05,(now-ult)/1000||.016);ult=now;e.t+=dt;
     const naMusica=!!cur,k=1-Math.exp(-dt*5);e.na+=((naMusica?1:0)-e.na)*k;
     if(e.festa>0)e.festa-=dt;
@@ -606,9 +612,9 @@ function cena(){
     e.u+=(e.alvo-e.u)*(1-Math.exp(-dt*(naMusica?2.2:e.festa>0?9:4)));abrir(e.u);
     teclas.forEach((p,n)=>{const v=e.pa[n]||0;p.rotation.y+=((v>0?-.1:0)-p.rotation.y)*(1-Math.exp(-dt*30));const m=p.children[0].material;m.emissive.setHex(0xff8a3c);m.emissiveIntensity+=((v>0?.75:0)-m.emissiveIntensity)*(1-Math.exp(-dt*18));if(v>0)e.pa[n]=v-dt});
     e.gx+=e.vg*dt;e.vg*=Math.exp(-dt*2.5);if(!e.seg)e.gx*=Math.exp(-dt*.7);
-    const d=Math.max(9.5/(.4987*asp),8.3/.4987),s=e.na;cam.position.set(0,.25*(1-s),d);cam.lookAt(0,0,0);
+    const d=Math.max(9.5/(.4987*asp),8.3/.4987*alto/(alto-topoSeg)),s=e.na;cam.position.set(0,.25*(1-s),d);cam.lookAt(0,0,0);
     const topo=d*.2493;                                   // metade da altura visível
-    mundo.position.set(0,-.42*(1-s)+s*topo*.62,0);mundo.scale.setScalar(1+s*.75);
+    mundo.position.set(0,(-.42-topoSeg/alto*topo)*(1-s)+s*topo*.62,0);mundo.scale.setScalar(1+s*.75);
     mundo.rotation.set(.13-.05*s,(calmo?.25:.28+.2*Math.sin(e.t*.45))*(1-s)+e.gx+s*.12,-.05+.12*s+(calmo?0:.025*Math.sin(e.t*.95)));
     ns.forEach((g,i)=>{const u=g.userData,p=(u.f+e.t*(e.festa>0?.3:.09))%1;g.visible=!calmo&&s<.5;g.position.set(u.x+Math.sin(e.t+i)*.25,-1.6+p*5.4,-1.6+(i%2)*.4);g.scale.setScalar(Math.sin(p*Math.PI)*.9*(1-s)+.001);g.rotation.set(0,e.t*.8+i,Math.sin(e.t+i*2)*.3)});
     sombra.material.opacity=.8*(1-s);
@@ -665,6 +671,12 @@ $('conta').onclick=()=>{if(!quem){$('lErr').textContent='';return $('fLog').show
 
 keyOpts();route();
 if(window.claude?.use)(async()=>{let d=null;try{d=await window.claude.use('db')}catch{}if(d)conecta(d);else{dbState='off';net()}})();else ligaSupabase();
+if(!window.claude){                                       // instalar no celular
+  if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const solto=navigator.standalone||matchMedia('(display-mode:standalone)').matches;let pede=null;$('inst2').hidden=!iphone||solto;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;$('inst2').hidden=false});addEventListener('appinstalled',()=>$('inst2').hidden=true);
+  $('inst2').onclick=()=>pede?pede.prompt():sheet('<h2>Colocar na tela inicial</h2><p style="font-size:16px;color:var(--ink)">1. No Safari, toque em Compartilhar, o quadrado com a seta para cima. Se não aparecer, toque antes nos três pontinhos.<br><br>2. Role e escolha Adicionar à Tela de Início.<br><br>3. Toque em Adicionar.</p><p>Na primeira vez que abrir pelo ícone, entre na sua conta de novo.</p>',()=>{})
+}
 const hot=window.claude?.hot,F=['fTitle','fArtist','fMin','fKey','fCapo'];
 hot?.snapshot?.(()=>$('fSong').open?{id:editing,v:F.map(i=>$(i).value)}:{});
 hot?.ready?.(d=>{if(d?.v){form(S[d.id]);F.forEach((i,j)=>{$(i).value=d.v[j];if(i==='fMin')keyOpts()})}});
